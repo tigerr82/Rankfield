@@ -1,13 +1,54 @@
 {
- "scoring_date": "2026-10-31",
- "prior_scoring_date": "2026-09-30",
+ "scoring_date": "2026-11-30",
+ "prior_scoring_date": "2026-10-31",
  "thresholds": {
   "warn_scored_drop_pct": 1,
   "block_scored_drop_pct": 5,
   "recently_abandoned_days": 450
  },
- "scored_now": 1660,
+ "scored_now": 1664,
  "recently_abandoned_tags": [
+  {
+   "ticker": "AMLX",
+   "concept": "LiabilityForClaimsAndClaimsAdjustmentExpense",
+   "last_reported": "2025-10-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "AMTM",
+   "concept": "GoodwillImpairmentLoss",
+   "last_reported": "2025-10-03",
+   "candidates": {}
+  },
+  {
+   "ticker": "ANAB",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "ARCB",
+   "concept": "LongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "ASST",
+   "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+   "last_reported": "2026-03-31",
+   "candidates": {
+    "debt": [
+     "NoncashOrPartNoncashAcquisitionDebtAssumed1",
+     "InterestExpenseLongTermDebt"
+    ]
+   }
+  },
+  {
+   "ticker": "AVPT",
+   "concept": "LaborAndRelatedExpense",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
   {
    "ticker": "BBT",
    "concept": "InterestExpense",
@@ -19,20 +60,44 @@
    }
   },
   {
+   "ticker": "BDX",
+   "concept": "OtherShortTermBorrowings",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "BSX",
+   "concept": "DebtAndCapitalLeaseObligations",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
    "ticker": "BWA",
    "concept": "InterestIncomeExpenseNet",
    "last_reported": "2026-03-31",
    "candidates": {}
   },
   {
-   "ticker": "CCL",
-   "concept": "CostOfRevenue",
-   "last_reported": "2025-08-31",
+   "ticker": "CAH",
+   "concept": "DebtLongtermAndShorttermCombinedAmount",
+   "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
    "ticker": "CMG",
    "concept": "PreferredStockValue",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "CMP",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "CNO",
+   "concept": "Goodwill",
    "last_reported": "2025-09-30",
    "candidates": {}
   },
@@ -49,6 +114,42 @@
      "InterestExpenseBorrowings"
     ]
    }
+  },
+  {
+   "ticker": "CPNG",
+   "concept": "SecuredLongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "CRC",
+   "concept": "LongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "CRC",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "CYTK",
+   "concept": "LongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "DGII",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "DNOW",
+   "concept": "PreferredStockValue",
+   "last_reported": "2025-09-30",
+   "candidates": {}
   },
   {
    "ticker": "DOC",
@@ -75,20 +176,95 @@
    "candidates": {}
   },
   {
+   "ticker": "ESTA",
+   "concept": "DepreciationDepletionAndAmortization",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "ESTA",
+   "concept": "ShortTermBorrowings",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "EWBC",
+   "concept": "OtherShortTermBorrowings",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "operating_income": [
+     "InterestExpenseFederalHomeLoanBankAndFederalReserveBankAdvancesLongTerm",
+     "NoninterestIncomeOtherOperatingIncome",
+     "InterestExpenseOtherLongTermDebt",
+     "InterestExpenseOtherShortTermBorrowings"
+    ]
+   }
+  },
+  {
+   "ticker": "FCX",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "FIGR",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "FLNC",
+   "concept": "InterestExpenseDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "operating_income": [
+     "FinanceLeaseInterestExpense"
+    ]
+   }
+  },
+  {
+   "ticker": "FLNC",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "operating_income": [
+     "FinanceLeaseInterestExpense"
+    ]
+   }
+  },
+  {
+   "ticker": "FLYW",
+   "concept": "LongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
    "ticker": "FTI",
    "concept": "ProvisionForLoanLossesExpensed",
    "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
-   "ticker": "FUL",
-   "concept": "OperatingIncomeLoss",
-   "last_reported": "2025-08-30",
+   "ticker": "GEF",
+   "concept": "ImpairmentOfIntangibleAssetsFinitelived",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "GFF",
+   "concept": "BenefitsLossesAndExpenses",
+   "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
    "ticker": "GMED",
    "concept": "InterestIncomeExpenseNet",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "GS",
+   "concept": "ShortTermBorrowings",
    "last_reported": "2025-09-30",
    "candidates": {}
   },
@@ -110,9 +286,58 @@
   },
   {
    "ticker": "HGTY",
+   "concept": "AssetsCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "HGTY",
+   "concept": "LiabilitiesCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "HGTY",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "HGTY",
    "concept": "OperatingIncomeLoss",
    "last_reported": "2025-09-30",
    "candidates": {}
+  },
+  {
+   "ticker": "HL",
+   "concept": "CostOfGoodsAndServicesSold",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "HLIT",
+   "concept": "OtherShortTermBorrowings",
+   "last_reported": "2025-09-26",
+   "candidates": {}
+  },
+  {
+   "ticker": "HNI",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "last_reported": "2026-04-04",
+   "candidates": {}
+  },
+  {
+   "ticker": "HOMB",
+   "concept": "LoansPayable",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "operating_income": [
+     "InterestExpenseDomesticDepositLiabilitiesTimeDeposit",
+     "NoninterestIncomeOtherOperatingIncome",
+     "InterestExpenseFederalHomeLoanBankAndFederalReserveBankAdvancesLongTerm",
+     "InterestExpenseSubordinatedNotesAndDebentures"
+    ]
+   }
   },
   {
    "ticker": "HOPE",
@@ -126,9 +351,21 @@
    }
   },
   {
+   "ticker": "HROW",
+   "concept": "NotesPayableCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
    "ticker": "HXL",
    "concept": "IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
    "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "ICFI",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
@@ -138,15 +375,67 @@
    "candidates": {}
   },
   {
+   "ticker": "IESC",
+   "concept": "LoansPayable",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "IP",
+   "concept": "CommercialPaper",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "IRWD",
+   "concept": "LongTermDebt",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "J",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-26",
+   "candidates": {}
+  },
+  {
+   "ticker": "JXN",
+   "concept": "BenefitsLossesAndExpenses",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "LCID",
+   "concept": "ShortTermBorrowings",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "LGIH",
+   "concept": "OperatingIncomeLoss",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
    "ticker": "MIR",
    "concept": "LongTermDebt",
    "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
-   "ticker": "NEOG",
-   "concept": "PreferredStockValue",
-   "last_reported": "2025-08-31",
+   "ticker": "NHI",
+   "concept": "PaymentsToAcquireProductiveAssets",
+   "last_reported": "2026-03-31",
+   "candidates": {
+    "operating_income": [
+     "InterestExpenseDebtExcludingAmortization"
+    ]
+   }
+  },
+  {
+   "ticker": "NOG",
+   "concept": "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+   "last_reported": "2026-03-31",
    "candidates": {}
   },
   {
@@ -168,6 +457,21 @@
    "candidates": {}
   },
   {
+   "ticker": "NWBI",
+   "concept": "ShortTermBorrowings",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "debt": [
+     "JuniorSubordinatedDebentureOwedToUnconsolidatedSubsidiaryTrust",
+     "InterestExpenseBorrowings"
+    ],
+    "operating_income": [
+     "InterestExpenseBorrowings",
+     "NoninterestIncomeOtherOperatingIncome"
+    ]
+   }
+  },
+  {
    "ticker": "OSW",
    "concept": "LongTermDebtCurrent",
    "last_reported": "2025-09-30",
@@ -180,10 +484,54 @@
    "candidates": {}
   },
   {
+   "ticker": "PRM",
+   "concept": "PreferredStockValue",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
    "ticker": "QTWO",
    "concept": "ProvisionForLoanLossesExpensed",
    "last_reported": "2025-09-30",
    "candidates": {}
+  },
+  {
+   "ticker": "QUBT",
+   "concept": "InterestIncomeExpenseNet",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "QUBT",
+   "concept": "LaborAndRelatedExpense",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "SBET",
+   "concept": "DepreciationAndAmortization",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "SHLS",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "debt": [
+     "LongTermLineOfCredit"
+    ]
+   }
+  },
+  {
+   "ticker": "SHLS",
+   "concept": "LongTermDebtNoncurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {
+    "debt": [
+     "LongTermLineOfCredit"
+    ]
+   }
   },
   {
    "ticker": "SLG",
@@ -195,6 +543,18 @@
    "ticker": "TEX",
    "concept": "PaymentsToAcquireProductiveAssets",
    "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "TTD",
+   "concept": "InterestIncomeExpenseNet",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "TVTX",
+   "concept": "Goodwill",
+   "last_reported": "2025-09-30",
    "candidates": {}
   },
   {
@@ -210,6 +570,12 @@
    }
   },
   {
+   "ticker": "UGI",
+   "concept": "PreferredStockValue",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
    "ticker": "UNF",
    "concept": "InterestIncomeExpenseNet",
    "last_reported": "2026-02-28",
@@ -222,8 +588,32 @@
    "candidates": {}
   },
   {
+   "ticker": "VERX",
+   "concept": "InterestIncomeExpenseNet",
+   "last_reported": "2026-03-31",
+   "candidates": {}
+  },
+  {
    "ticker": "VLO",
    "concept": "PaymentsToAcquireProductiveAssets",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "VNOM",
+   "concept": "DebtLongtermAndShorttermCombinedAmount",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "VNOM",
+   "concept": "LongTermDebtCurrent",
+   "last_reported": "2025-09-30",
+   "candidates": {}
+  },
+  {
+   "ticker": "VOYG",
+   "concept": "NotesPayableCurrent",
    "last_reported": "2025-09-30",
    "candidates": {}
   },
@@ -232,39 +622,25 @@
    "concept": "ProvisionForLoanLossesExpensed",
    "last_reported": "2025-09-30",
    "candidates": {}
+  },
+  {
+   "ticker": "WT",
+   "concept": "NotesPayable",
+   "last_reported": "2025-09-30",
+   "candidates": {}
   }
  ],
  "status": "warn",
- "scored_prior": 1661,
- "scored_change_pct": -0.06,
+ "scored_prior": 1647,
+ "scored_change_pct": 1.03,
  "dropped_out": [
   {
-   "ticker": "ABUS",
+   "ticker": "AESI",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "ACA",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "AEVA",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "ATKR",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "AVBP",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "BCAX",
+   "ticker": "ALMS",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
@@ -274,77 +650,96 @@
    "candidates": {}
   },
   {
-   "ticker": "BLFS",
+   "ticker": "BOW",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "BW",
+   "ticker": "CEVA",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "CBZ",
+   "ticker": "CFR",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "CCO",
+   "ticker": "CGEM",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "CECO",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "ticker": "CLX",
+   "reason": "resolved 0 of 11 applicable metrics (0%, threshold 70%)",
    "candidates": {}
   },
   {
-   "ticker": "CHRN",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "DDS",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "FUN",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "IBOC",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "KVUE",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "MEDP",
+   "ticker": "DNLI",
    "reason": "resolved 8 of 12 applicable metrics (67%, threshold 70%)",
    "candidates": {}
   },
   {
-   "ticker": "NPKI",
+   "ticker": "DSGR",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "FLNC",
+   "reason": "resolved 5 of 11 applicable metrics (45%, threshold 70%)",
+   "candidates": {
+    "operating_income": [
+     "FinanceLeaseInterestExpense"
+    ]
+   }
+  },
+  {
+   "ticker": "FLYW",
+   "reason": "resolved 3 of 12 applicable metrics (25%, threshold 70%)",
+   "candidates": {}
+  },
+  {
+   "ticker": "FMC",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "FUBO",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "HZO",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "ITGR",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "KRT",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "LZ",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "MUX",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "NAMS",
+   "reason": "resolved 8 of 12 applicable metrics (67%, threshold 70%)",
    "candidates": {}
   },
   {
    "ticker": "NWE",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "OBK",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "OI",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
@@ -354,17 +749,12 @@
    "candidates": {}
   },
   {
-   "ticker": "QRVO",
+   "ticker": "PSEC",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "RAMP",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
-   "candidates": {}
-  },
-  {
-   "ticker": "RCAT",
+   "ticker": "PSNL",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
@@ -374,116 +764,215 @@
    "candidates": {}
   },
   {
-   "ticker": "TCBI",
+   "ticker": "RVMD",
+   "reason": "resolved 8 of 12 applicable metrics (67%, threshold 70%)",
+   "candidates": {}
+  },
+  {
+   "ticker": "SAFE",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "VPG",
+   "ticker": "SHLS",
+   "reason": "resolved 5 of 12 applicable metrics (42%, threshold 70%)",
+   "candidates": {
+    "debt": [
+     "LongTermLineOfCredit"
+    ]
+   }
+  },
+  {
+   "ticker": "SLS",
+   "reason": "resolved 4 of 7 applicable metrics (57%, threshold 70%)",
+   "candidates": {}
+  },
+  {
+   "ticker": "SUPN",
+   "reason": "resolved 7 of 12 applicable metrics (58%, threshold 70%)",
+   "candidates": {}
+  },
+  {
+   "ticker": "UTZ",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "VRTS",
+   "ticker": "VAL",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
-   "ticker": "WBD",
-   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "ticker": "ZBIO",
+   "reason": "resolved 7 of 12 applicable metrics (58%, threshold 70%)",
    "candidates": {}
   }
  ],
  "metrics_lost": [
   {
-   "ticker": "ARE",
-   "metric": "net_debt_ffo",
-   "reason": "total debt unavailable or funds from operations not positive",
+   "ticker": "AEHR",
+   "metric": "op_inc_change",
+   "reason": "no year-ago comparative for the quarter ending 2026-09-25",
    "candidates": {}
   },
   {
-   "ticker": "DOW",
+   "ticker": "CLVT",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
+   "candidates": {}
+  },
+  {
+   "ticker": "ESTA",
+   "metric": "ebitda_ev",
+   "reason": "EBIT or D&A unavailable",
+   "candidates": {}
+  },
+  {
+   "ticker": "FCX",
    "metric": "fcf_ev",
    "reason": "capital expenditure unavailable",
    "candidates": {}
   },
   {
-   "ticker": "FDX",
-   "metric": "op_inc_change",
-   "reason": "total assets unavailable at the quarter ends",
-   "candidates": {
-    "cost_of_revenue": [
-     "CostOfPropertyRepairsAndMaintenance"
-    ]
-   }
+   "ticker": "HNI",
+   "metric": "fcf_ev",
+   "reason": "capital expenditure unavailable",
+   "candidates": {}
   },
   {
-   "ticker": "GEV",
+   "ticker": "HOS",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
+   "candidates": {}
+  },
+  {
+   "ticker": "JXN",
+   "metric": "cost_ratio",
+   "reason": "a figure this measure needs is not tagged in the company's filings",
+   "candidates": {}
+  },
+  {
+   "ticker": "LEU",
    "metric": "rev_growth",
    "reason": "ROIC unavailable, so growth cannot be judged against the cost of capital",
    "candidates": {}
   },
   {
-   "ticker": "TEX",
+   "ticker": "LGIH",
+   "metric": "op_inc_change",
+   "reason": "no current quarterly operating income",
+   "candidates": {}
+  },
+  {
+   "ticker": "MIDD",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
+   "candidates": {}
+  },
+  {
+   "ticker": "NOG",
    "metric": "fcf_ev",
    "reason": "capital expenditure unavailable",
+   "candidates": {}
+  },
+  {
+   "ticker": "REZI",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
+   "candidates": {}
+  },
+  {
+   "ticker": "SLVM",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
+   "candidates": {}
+  },
+  {
+   "ticker": "TRIP",
+   "metric": "op_inc_change",
+   "reason": "quarters disagree with the restated annual report",
    "candidates": {}
   }
  ],
  "metrics_lost_economic": [
   {
-   "ticker": "BHVN",
-   "metric": "debt_equity",
-   "reason": "negative shareholders' equity",
+   "ticker": "CLSK",
+   "metric": "rev_growth",
+   "reason": "revenue turned negative",
    "candidates": {}
   },
   {
-   "ticker": "CNXC",
+   "ticker": "CRC",
    "metric": "net_debt_ebitda",
    "reason": "EBITDA zero or negative",
    "candidates": {}
   },
   {
-   "ticker": "FMC",
+   "ticker": "DKNG",
+   "metric": "net_debt_ebitda",
+   "reason": "EBITDA zero or negative",
+   "candidates": {}
+  },
+  {
+   "ticker": "HALO",
    "metric": "debt_equity",
    "reason": "negative shareholders' equity",
    "candidates": {}
   },
   {
-   "ticker": "GDDY",
+   "ticker": "HOG",
+   "metric": "net_debt_ebitda",
+   "reason": "EBITDA zero or negative",
+   "candidates": {}
+  },
+  {
+   "ticker": "HOS",
+   "metric": "net_debt_ebitda",
+   "reason": "EBITDA zero or negative",
+   "candidates": {}
+  },
+  {
+   "ticker": "HRB",
    "metric": "debt_equity",
    "reason": "negative shareholders' equity",
    "candidates": {}
   },
   {
-   "ticker": "GEV",
+   "ticker": "IP",
+   "metric": "net_debt_ebitda",
+   "reason": "EBITDA zero or negative",
+   "candidates": {}
+  },
+  {
+   "ticker": "LEU",
    "metric": "roic",
    "reason": "invested capital zero or negative",
    "candidates": {}
   },
   {
-   "ticker": "LFUS",
+   "ticker": "LYFT",
    "metric": "net_debt_ebitda",
    "reason": "EBITDA zero or negative",
    "candidates": {}
   },
   {
-   "ticker": "LVS",
+   "ticker": "TENB",
    "metric": "debt_equity",
    "reason": "negative shareholders' equity",
    "candidates": {}
   },
   {
-   "ticker": "RBLX",
-   "metric": "debt_equity",
-   "reason": "negative shareholders' equity",
+   "ticker": "TVTX",
+   "metric": "net_debt_ebitda",
+   "reason": "EBITDA zero or negative",
    "candidates": {}
   }
  ],
  "metrics_lost_by_metric": {
-  "fcf_ev": 2,
-  "net_debt_ffo": 1,
-  "op_inc_change": 1,
+  "op_inc_change": 8,
+  "fcf_ev": 3,
+  "ebitda_ev": 1,
+  "cost_ratio": 1,
   "rev_growth": 1
  }
 }
