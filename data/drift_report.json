@@ -6,7 +6,7 @@
   "block_scored_drop_pct": 5,
   "recently_abandoned_days": 450
  },
- "scored_now": 1664,
+ "scored_now": 1663,
  "recently_abandoned_tags": [
   {
    "ticker": "AMLX",
@@ -632,7 +632,7 @@
  ],
  "status": "warn",
  "scored_prior": 1647,
- "scored_change_pct": 1.03,
+ "scored_change_pct": 0.97,
  "dropped_out": [
   {
    "ticker": "AESI",
@@ -790,6 +790,11 @@
   {
    "ticker": "SUPN",
    "reason": "resolved 7 of 12 applicable metrics (58%, threshold 70%)",
+   "candidates": {}
+  },
+  {
+   "ticker": "TECH",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
   {
