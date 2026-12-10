@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { HistoryPoint } from "../data/types";
 import type { RankedRow } from "../lib/scoring";
+import { shortMonth, type Period, type PeriodChange } from "../lib/periods";
 import { DASH, dayMonth, fullDate, marketCap, money, monthShort } from "../lib/format";
 import { DeltaCell, ScoreCell, Sparkline, StabilityCell, StarButton } from "./cells";
 
@@ -14,6 +15,38 @@ export interface ColumnContext {
   /** Tag each ticker with its segment - set by the portfolio when it holds
    *  stocks from more than one, since each is ranked within its own. */
   showSegment?: boolean;
+  /** Set when the change columns compare over more than one month. */
+  period?: PeriodView;
+}
+
+export interface PeriodView {
+  period: Period;
+  change: (row: RankedRow) => PeriodChange;
+  /** Methodology versions at the two ends, when they differ. */
+  methodology: [string, string] | null;
+}
+
+/** The header texts a longer period replaces; every other column keeps its own. */
+export function periodHeader(key: string, view: PeriodView) {
+  const { period, methodology } = view;
+  const sub = `${shortMonth(period.base)}→${shortMonth(period.latest)}`;
+  const since = `${shortMonth(period.base)} ${period.base.slice(0, 4)}`;
+  if (key === "price_change_pct") {
+    return { header: period.header, sub, title: `Price change since the end of ${since}, on split- and dividend-adjusted prices` };
+  }
+  if (key === "rank_change") {
+    return {
+      header: "Δ Rank",
+      sub,
+      title:
+        `Places gained or lost since ${since}. The number of ranked companies changes a little from month to month.`
+        + (methodology ? ` The methodology changed in this period (${methodology[0]} → ${methodology[1]}).` : ""),
+    };
+  }
+  if (key === "sector_avg") {
+    return { header: "Sector avg", sub: null, title: `Average price change of every ranked company in the same sector since ${since}, each counted equally` };
+  }
+  return null;
 }
 
 const SEGMENT_TAGS: Record<string, [string, string]> = {
@@ -163,7 +196,22 @@ export const COLUMNS: Column[] = [
     align: "r",
     width: 72,
     sortValue: (row) => row.price_change_pct,
-    render: (row) => (
+    render: (row, ctx) => {
+      if (ctx.period) {
+        const { price, from, to } = ctx.period.change(row);
+        return (
+          <DeltaCell
+            value={price}
+            suffix="%"
+            title={
+              price == null
+                ? `No comparable price for ${shortMonth(ctx.period.period.base)}`
+                : `${money(from)} → ${money(to)} (adjusted prices)`
+            }
+          />
+        );
+      }
+      return (
       <DeltaCell
         value={row.price_change_pct}
         suffix="%"
@@ -173,7 +221,8 @@ export const COLUMNS: Column[] = [
             : "No prior scoring date yet - this is the first run for this stock"
         }
       />
-    ),
+      );
+    },
   },
   {
     key: "sector_avg",
@@ -195,8 +244,14 @@ export const COLUMNS: Column[] = [
     width: 50,
     pro: true,
     sortValue: (row) => row.rank_change,
-    render: (row) =>
-      row.is_new ? (
+    render: (row, ctx) =>
+      ctx.period ? (
+        <DeltaCell
+          value={ctx.period.change(row).rank}
+          digits={0}
+          title={ctx.period.change(row).rank == null ? `Not ranked in ${shortMonth(ctx.period.period.base)}` : undefined}
+        />
+      ) : row.is_new ? (
         <span className="newtag" title="Scored for the first time this month, so there is no earlier rank to compare with.">
           NEW
         </span>

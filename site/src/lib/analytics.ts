@@ -64,14 +64,18 @@ export interface PortfolioSummary {
  * The same figure the portfolio summary compares its holdings against, and the one the
  * "Sector avg" column shows, so the two cannot disagree.
  */
-export function sectorPriceAverages(universe: StockRow[]): Map<string, number> {
+export function sectorPriceAverages(
+  universe: StockRow[],
+  change: (row: StockRow) => number | null = (row) => row.price_change_pct,
+): Map<string, number> {
   const averages = new Map<string, number>();
   const bySector = new Map<string, number[]>();
   for (const row of universe) {
-    if (row.price_change_pct == null) continue;
+    const value = change(row);
+    if (value == null) continue;
     const key = row.sector ?? "(unclassified)";
     if (!bySector.has(key)) bySector.set(key, []);
-    bySector.get(key)!.push(row.price_change_pct);
+    bySector.get(key)!.push(value);
   }
   for (const [key, values] of bySector) {
     const m = mean(values);

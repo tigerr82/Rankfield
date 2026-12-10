@@ -3,7 +3,7 @@ import { useVirtualizer } from "@tanstack/react-virtual";
 import type { HistoryPoint, MetricSpec, FactorSpec } from "../data/types";
 import type { RankedRow } from "../lib/scoring";
 import { useApp } from "../state/AppState";
-import { activeColumns, type Column, type HeaderDates } from "./columns";
+import { activeColumns, periodHeader, type Column, type HeaderDates, type PeriodView } from "./columns";
 import { RowExpansion } from "./RowExpansion";
 
 const MIN_W = 32;
@@ -30,9 +30,11 @@ interface Props {
   columns?: Column[];
   /** Average one-month change by sector, for the Sector avg column. */
   sectorAvg?: Map<string, number>;
+  /** A comparison longer than one month, for the change columns. */
+  period?: PeriodView;
 }
 
-export function RankTable({ rows, metrics, factors, history, scrollRef, tag, className, emptyState, showSegment, columns: fixedColumns, sectorAvg }: Props) {
+export function RankTable({ rows, metrics, factors, history, scrollRef, tag, className, emptyState, showSegment, columns: fixedColumns, sectorAvg, period }: Props) {
   const { mode, hiddenColumns, widths, setWidths, sortKey, sortDir, setSort, holdings, toggleHolding } = useApp();
   const [open, setOpen] = useState<string | null>(null);
   const columns = useMemo(
@@ -60,8 +62,9 @@ export function RankTable({ rows, metrics, factors, history, scrollRef, tag, cla
       totalRows: rows.length,
       showSegment,
       sectorAvg,
+      period,
     }),
-    [heldSet, toggleHolding, history, rows.length, showSegment, sectorAvg],
+    [heldSet, toggleHolding, history, rows.length, showSegment, sectorAvg, period],
   );
 
   // Flatten rows and any open expansion into one item list so the virtualizer
@@ -106,19 +109,22 @@ export function RankTable({ rows, metrics, factors, history, scrollRef, tag, cla
         </colgroup>
         <thead>
           <tr>
-            {columns.map((c, i) => (
+            {columns.map((c, i) => {
+              const over = period ? periodHeader(c.key, period) : null;
+              return (
               <HeaderCell
                 key={c.key}
-                column={c}
+                column={over ? { ...c, header: over.header, title: over.title } : c}
                 isLast={fixed || i === columns.length - 1}
-                sub={c.subheader?.(headerDates) ?? null}
+                sub={over ? over.sub : c.subheader?.(headerDates) ?? null}
                 sorted={!fixed && sortKey === c.key ? sortDir : 0}
                 onSort={() => !fixed && !c.nosort && setSort(c.key)}
                 columns={columns}
                 widths={widths}
                 setWidths={setWidths}
               />
-            ))}
+              );
+            })}
           </tr>
         </thead>
         <tbody>
@@ -253,6 +259,7 @@ function HeaderCell({ column, sub, isLast, sorted, onSort, columns, widths, setW
       style={{ cursor: column.nosort ? "default" : "pointer" }}
       onClick={onSort}
       title={column.title}
+      data-col={column.key}
       scope="col"
       aria-sort={sorted ? (sorted < 0 ? "descending" : "ascending") : "none"}
     >

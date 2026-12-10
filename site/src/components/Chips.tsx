@@ -2,10 +2,11 @@ import type { FactorSpec } from "../data/types";
 import { CHG_ANY, useApp, type Ranges } from "../state/AppState";
 import { formatWeight, isDefaultWeights } from "../lib/scoring";
 import { Link } from "react-router-dom";
+import { shortMonth, type Period } from "../lib/periods";
 
 /** Active filters as removable chips above the table, with one "clear all" —
  *  no constraint is ever applied without a visible way to remove it. */
-export function Chips({ factors }: { factors: FactorSpec[] }) {
+export function Chips({ factors, period }: { factors: FactorSpec[]; period?: Period }) {
   const { sectors, toggleSector, ranges, setRange, chgMin, setChgMin, query, setQuery,
           clearFilters, hasFilters, weights, resetWeights } = useApp();
 
@@ -59,7 +60,7 @@ export function Chips({ factors }: { factors: FactorSpec[] }) {
         ))}
       {chgMin > CHG_ANY && (
         <span className="chip">
-          1-month change ≥ {chgMin > 0 ? "+" : ""}
+          {period ? `Change since ${shortMonth(period.base)}` : "1-month change"} ≥ {chgMin > 0 ? "+" : ""}
           {chgMin}%
           <button type="button" onClick={() => setChgMin(CHG_ANY)} aria-label="Remove price change filter">
             ×

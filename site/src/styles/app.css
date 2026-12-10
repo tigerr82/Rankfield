@@ -862,6 +862,35 @@ footer.pf a { color: var(--ink-2); }
 
 /* A label and the control it names wrap as one unit, never split across lines. */
 .tbgroup { display: inline-flex; align-items: center; gap: var(--s-2); }
+/* The period of the change columns: set in the column headers' own type, centred over the columns it governs. */
+.mainlabel.haspick { position: relative; }
+.periodpick {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  margin-left: 14px; vertical-align: middle; margin-top: -4px; margin-bottom: -4px;
+  font-family: var(--font-mono); font-size: var(--t-micro); font-weight: 400;
+  letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink-3);
+}
+.periodpick.above { position: absolute; bottom: -5px; height: 22px; margin: 0; }
+.periodpick > button {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px;
+  font: inherit; font-weight: 700; text-transform: uppercase; color: var(--accent);
+  background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+}
+.periodpick > button:hover, .periodpick > button[aria-expanded="true"] { background: var(--accent-soft); }
+.periodpick > button .chev { width: 5px; height: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-1px) rotate(45deg); }
+.periodmenu {
+  position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%); z-index: 30;
+  min-width: 136px; padding: 4px; display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+}
+.periodmenu button {
+  display: flex; justify-content: space-between; gap: 12px; padding: 6px 10px; text-align: left; white-space: nowrap;
+  font: 500 var(--t-small) var(--font-ui); text-transform: none; letter-spacing: normal; color: var(--ink-2);
+  background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer;
+}
+.periodmenu button:hover { background: var(--accent-soft); color: var(--ink); }
+.periodmenu button[aria-checked="true"] { color: var(--accent); font-weight: 700; }
 
 /* A portfolio arriving in a link, and the button that produces one. */
 .sharebanner {
@@ -926,6 +955,11 @@ footer.pf a { color: var(--ink-2); }
   header.app .hdr-controls { order: 4; gap: 14px; }
   nav.main a { padding: 6px 9px; white-space: nowrap; }
   .mainlabel { padding: 9px 10px 5px; font-size: 11px; }
+  /* A phone has no room beside the heading: the period takes a line of its own. */
+  .mainlabel .periodpick { display: flex; width: max-content; margin: 6px 0 0 -2px; }
+  .periodmenu { left: 0; transform: none; }
+  .periodpick > button { padding: 7px 8px; }
+  .periodmenu button { padding: 10px 12px; }
 
   .toolbar { padding: 7px 0 7px 12px; gap: 6px; min-height: 0; }
   /* One line per row, swiped rather than wrapped: wrapping five segment tabs

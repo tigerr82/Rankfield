@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import type { FactorKey, SegmentKey } from "../data/types";
+import type { PeriodKey } from "../lib/periods";
 import { DEFAULT_WEIGHTS, FACTOR_ORDER, rebalanceWeights, type Weights } from "../lib/scoring";
 import {
   allEvents,
@@ -80,6 +81,11 @@ interface AppContextValue {
   clearFilters: () => void;
   hasFilters: boolean;
 
+  /** The period behind the change columns of the main table. Session only: every visit
+   *  opens on one month. */
+  period: PeriodKey;
+  setPeriod: (period: PeriodKey) => void;
+
   sortKey: string;
   sortDir: SortDir;
   setSort: (key: string, dir?: SortDir) => void;
@@ -117,6 +123,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [sectors, setSectors] = useState<string[]>([]);
   const [ranges, setRanges] = useState<Ranges>(EMPTY_RANGES);
   const [chgMin, setChgMin] = useState(CHG_ANY);
+  const [period, setPeriod] = useState<PeriodKey>("1m");
   const [sortKey, setSortKey] = useState("composite");
   const [sortDir, setSortDir] = useState<SortDir>(-1);
   // What-if weights are session state on purpose. They never persist and never
@@ -258,6 +265,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     segment, setSegment, scope, setScope,
     query, setQuery, sectors, toggleSector, ranges, setRange, chgMin, setChgMin,
     clearFilters, hasFilters,
+    period, setPeriod,
     sortKey, sortDir, setSort,
     weights, setWeight, resetWeights,
     railCollapsed, toggleRail,

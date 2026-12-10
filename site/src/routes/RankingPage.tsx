@@ -6,15 +6,17 @@ import { FilterRail } from "../components/FilterRail";
 import { PortfolioSection } from "../components/PortfolioSection";
 import { MonthSummary } from "../components/MonthSummary";
 import { OtherTables } from "../components/OtherTables";
+import { PeriodSelector } from "../components/PeriodSelector";
 import { SharedPortfolioBanner } from "../components/SharedPortfolio";
 import { RankTable } from "../components/RankTable";
 import { Shell, useScrollRef } from "../components/Shell";
 import { Toolbar, segmentNoun } from "../components/Toolbar";
 import { TableSkeleton } from "../components/Skeleton";
-import { cleanName } from "../components/columns";
+import { cleanName, type PeriodView } from "../components/columns";
 import { dayMonth, marketCap, monthShort, percent } from "../lib/format";
 import { sectorPriceAverages } from "../lib/analytics";
 import { rankRows, type RankedRow } from "../lib/scoring";
+import { availablePeriods, methodologyChange, periodChange } from "../lib/periods";
 import { CHG_ANY, useApp } from "../state/AppState";
 
 export function RankingPage() {
@@ -45,20 +47,37 @@ export function RankingPage() {
     return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   }, [segmentRows, scores, app.segment]);
 
+  const periods = useMemo(() => availablePeriods(history?.months ?? []), [history]);
+  // One month is the stored figures, untouched; only a longer period needs a view of its own.
+  const periodView = useMemo<PeriodView | undefined>(() => {
+    const period = periods.find((p) => p.key === app.period);
+    if (!history || !period || period.key === "1m") return undefined;
+    return {
+      period,
+      change: (row) => periodChange(row, history.tickers[row.ticker] ?? [], period),
+      methodology: methodologyChange(history.tickers, period),
+    };
+  }, [periods, history, app.period]);
+
   // Every ranked company, whichever tab is open: a sector's average must not change with the tab.
   const sectorAvg = useMemo(
-    () => (scores ? sectorPriceAverages(Object.values(scores.segments).flat()) : undefined),
-    [scores],
+    () => (scores
+      ? sectorPriceAverages(
+          Object.values(scores.segments).flat(),
+          periodView && ((row) => periodView.change(row as RankedRow).price),
+        )
+      : undefined),
+    [scores, periodView],
   );
 
   const { query, sectors, ranges, chgMin, sortKey, sortDir, scope } = app;
   const visible = useMemo(
-    () => filterAndSort(ranked, app),
+    () => filterAndSort(ranked, app, periodView),
     // Depend on the individual filter values: `app` is a new object on every
     // render, so listing it alone defeated the memo entirely and re-sorted
     // 1,177 rows on every keystroke.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ranked, query, sectors, ranges, chgMin, sortKey, sortDir, scope],
+    [ranked, query, sectors, ranges, chgMin, sortKey, sortDir, scope, periodView],
   );
 
   // A search looks at every ranked table, not only the one that is open: the
@@ -76,20 +95,20 @@ export function RankingPage() {
       sectors: [],
       chgMin: CHG_ANY,
       ranges: { composite: 0, quality: 0, growth: 0, valuation: 0, health: 0 },
-    });
+    }, periodView);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searching, scores, query, app.weights, official, sortKey, sortDir]);
+  }, [searching, scores, query, app.weights, official, sortKey, sortDir, periodView]);
   const shownRows = searching ? searchRows : visible;
 
   // Row counts for both scopes under the current filters, shown on the scope
   // switch itself so each option says what it will do before it is clicked.
   const scopeCounts = useMemo(
     () => ({
-      top: filterAndSort(ranked, { ...app, scope: "top_decile" }).length,
-      all: filterAndSort(ranked, { ...app, scope: "all" }).length,
+      top: filterAndSort(ranked, { ...app, scope: "top_decile" }, periodView).length,
+      all: filterAndSort(ranked, { ...app, scope: "all" }, periodView).length,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ranked, query, sectors, ranges, chgMin],
+    [ranked, query, sectors, ranges, chgMin, periodView],
   );
 
   if (error) {
@@ -114,7 +133,7 @@ export function RankingPage() {
   return (
     <Shell
       scrollRef={scrollRef}
-      rail={<FilterRail sectorCounts={sectorCounts} factors={scores.factors} />}
+      rail={<FilterRail sectorCounts={sectorCounts} factors={scores.factors} period={periodView?.period} />}
     >
       <Toolbar
         segmentsMeta={scores.segments_meta}
@@ -123,7 +142,7 @@ export function RankingPage() {
         total={app.segment === "insufficient" ? scores.insufficient.length : ranked.length}
         scopeCounts={app.segment === "insufficient" ? undefined : scopeCounts}
       />
-      <Chips factors={scores.factors} />
+      <Chips factors={scores.factors} period={periodView?.period} />
       <SharedPortfolioBanner />
 
       {/* Above every segment, Insufficient data included: the portfolio is the
@@ -161,7 +180,8 @@ export function RankingPage() {
             />
           )}
           {/* Names the table and the scope, so the heading always says what the rows are. */}
-          <div className="mainlabel">
+          <div className="mainlabel haspick">
+            <span>
             {searching ? (
               "Search · every table"
             ) : (
@@ -171,6 +191,8 @@ export function RankingPage() {
               </>
             )}{" "}
             <span className="mono">({shownRows.length.toLocaleString()})</span>
+            </span>
+            <PeriodSelector periods={periods} />
           </div>
           <RankTable
             rows={shownRows}
@@ -181,6 +203,7 @@ export function RankingPage() {
             scrollRef={scrollRef}
             tag="main"
             sectorAvg={sectorAvg}
+            period={periodView}
             emptyState={
               searching ? (
                 <div className="emptyq">
@@ -327,12 +350,14 @@ function FooterNote({ scores }: { scores: ScoresPayload }) {
 
 type AppState = ReturnType<typeof useApp>;
 
-function filterAndSort(rows: RankedRow[], app: AppState): RankedRow[] {
+function filterAndSort(rows: RankedRow[], app: AppState, view?: PeriodView): RankedRow[] {
+  const priceChange = (row: RankedRow) => (view ? view.change(row).price : row.price_change_pct);
   const q = app.query.trim().toLowerCase();
   const filtered = rows.filter((row) => {
     if (q && !row.ticker.toLowerCase().includes(q) && !row.name.toLowerCase().includes(q)) return false;
     if (app.sectors.length && !app.sectors.includes(row.sector ?? "(unclassified)")) return false;
-    if (app.chgMin > CHG_ANY && (row.price_change_pct == null || row.price_change_pct < app.chgMin)) return false;
+    const moved = app.chgMin > CHG_ANY ? priceChange(row) : null;
+    if (app.chgMin > CHG_ANY && (moved == null || moved < app.chgMin)) return false;
     if (app.ranges.composite > 0 && (row.liveComposite == null || row.liveComposite < app.ranges.composite)) return false;
     for (const key of ["quality", "growth", "valuation", "health"] as const) {
       const min = app.ranges[key];
@@ -349,6 +374,10 @@ function filterAndSort(rows: RankedRow[], app: AppState): RankedRow[] {
   const dir = app.sortDir;
   const get = (row: RankedRow): number | string | null => {
     switch (column) {
+      case "price_change_pct":
+        return priceChange(row);
+      case "rank_change":
+        return view ? view.change(row).rank : row.rank_change;
       case "composite":
         return row.liveComposite;
       case "_rank":

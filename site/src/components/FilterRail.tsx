@@ -1,10 +1,13 @@
 import type { FactorSpec } from "../data/types";
 import { CHG_ANY, useApp, type Ranges } from "../state/AppState";
 import { COLUMNS } from "./columns";
+import { shortMonth, type Period } from "../lib/periods";
 
 interface Props {
   sectorCounts: [string, number][];
   factors: FactorSpec[];
+  /** Set when the change columns compare over more than one month. */
+  period?: Period;
 }
 
 /**
@@ -15,7 +18,7 @@ interface Props {
 /** The four factor-score columns, which the Columns list can hide or restore in one click. */
 const FACTOR_COLUMNS = ["quality", "growth", "valuation", "health"];
 
-export function FilterRail({ sectorCounts, factors }: Props) {
+export function FilterRail({ sectorCounts, factors, period }: Props) {
   const { mode, sectors, toggleSector, ranges, setRange, chgMin, setChgMin, clearFilters,
           hiddenColumns, toggleColumn, resetWidths } = useApp();
   const pro = mode === "pro";
@@ -60,11 +63,12 @@ export function FilterRail({ sectorCounts, factors }: Props) {
         <div className="grp">
           <h3>Show only price moves above</h3>
           <p className="railhelp">
-            Price change since the prior scoring date. Drag right to hide decliners and weak movers.
+            Price change since {period ? `the end of ${shortMonth(period.base)}` : "the prior scoring date"}. Drag
+            right to hide decliners and weak movers.
           </p>
           <div className="rng">
             <div className="lbl">
-              <span>1-month change ≥</span>
+              <span>{period ? `Change since ${shortMonth(period.base)}` : "1-month change"} ≥</span>
               <span className={`val${chgMin > CHG_ANY ? " act" : ""}`}>
                 {chgMin <= CHG_ANY ? "Any" : `${chgMin > 0 ? "+" : ""}${chgMin}%`}
               </span>
@@ -76,7 +80,7 @@ export function FilterRail({ sectorCounts, factors }: Props) {
               step={1}
               value={chgMin}
               onChange={(e) => setChgMin(Number(e.target.value))}
-              aria-label="Minimum one-month price change"
+              aria-label="Minimum price change"
             />
             <div className="scale">
               <span>Any</span>
