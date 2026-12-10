@@ -60,22 +60,17 @@ export interface PortfolioSummary {
 }
 
 /**
- * The average one-month price change of each sector, every ranked company counted equally.
- * The same figure the portfolio summary compares its holdings against, and the one the
- * "Sector avg" column shows, so the two cannot disagree.
+ * The average one-month price change of each sector, every ranked company counted equally:
+ * the figure the portfolio summary compares its holdings against.
  */
-export function sectorPriceAverages(
-  universe: StockRow[],
-  change: (row: StockRow) => number | null = (row) => row.price_change_pct,
-): Map<string, number> {
+export function sectorPriceAverages(universe: StockRow[]): Map<string, number> {
   const averages = new Map<string, number>();
   const bySector = new Map<string, number[]>();
   for (const row of universe) {
-    const value = change(row);
-    if (value == null) continue;
+    if (row.price_change_pct == null) continue;
     const key = row.sector ?? "(unclassified)";
     if (!bySector.has(key)) bySector.set(key, []);
-    bySector.get(key)!.push(value);
+    bySector.get(key)!.push(row.price_change_pct);
   }
   for (const [key, values] of bySector) {
     const m = mean(values);

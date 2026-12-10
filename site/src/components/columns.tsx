@@ -10,8 +10,6 @@ export interface ColumnContext {
   toggleHolding: (ticker: string) => void;
   history: Record<string, HistoryPoint[]>;
   totalRows: number;
-  /** Average one-month price change by sector, for the Sector avg column. */
-  sectorAvg?: Map<string, number>;
   /** Tag each ticker with its segment - set by the portfolio when it holds
    *  stocks from more than one, since each is ranked within its own. */
   showSegment?: boolean;
@@ -42,9 +40,6 @@ export function periodHeader(key: string, view: PeriodView) {
         `Places gained or lost since ${since}. The number of ranked companies changes a little from month to month.`
         + (methodology ? ` The methodology changed in this period (${methodology[0]} → ${methodology[1]}).` : ""),
     };
-  }
-  if (key === "sector_avg") {
-    return { header: "Sector avg", sub: null, title: `Average price change of every ranked company in the same sector since ${since}, each counted equally` };
   }
   return null;
 }
@@ -225,24 +220,11 @@ export const COLUMNS: Column[] = [
     },
   },
   {
-    key: "sector_avg",
-    header: "Sector avg",
-    title: "Average one-month price change of every ranked company in the same sector, each counted equally - the yardstick for the 1-Mo % beside it",
-    align: "r",
-    width: 66,
-    nosort: true,
-    render: (row, ctx) => {
-      const avg = ctx.sectorAvg?.get(row.sector ?? "(unclassified)");
-      return avg == null ? DASH : <DeltaCell value={avg} suffix="%" title={`${row.sector ?? "No sector"}: average of the ranked companies in it`} />;
-    },
-  },
-  {
     key: "rank_change",
     header: "Δ Rank",
     title: "Rank change versus last month",
     align: "r",
     width: 50,
-    pro: true,
     sortValue: (row) => row.rank_change,
     render: (row, ctx) =>
       ctx.period ? (

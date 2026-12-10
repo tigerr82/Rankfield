@@ -1,6 +1,6 @@
 import { useMemo, type RefObject } from "react";
 import type { FactorSpec, HistoryPoint, MetricSpec, SegmentKey, StockRow } from "../data/types";
-import { sectorPriceAverages, summarisePortfolio } from "../lib/analytics";
+import { summarisePortfolio } from "../lib/analytics";
 import { percent } from "../lib/format";
 import { rankRows, type RankedRow, type Weights } from "../lib/scoring";
 import { useApp } from "../state/AppState";
@@ -45,7 +45,6 @@ export function PortfolioSection({ segments, metrics, factors, history, scrollRe
   // The benchmark is every scored stock, not the segment on screen: a figure
   // about your portfolio must not change when you switch tabs.
   const universe = useMemo(() => Object.values(segments).flat(), [segments]);
-  const sectorAvg = useMemo(() => sectorPriceAverages(universe), [universe]);
   const summary = useMemo(
     () => summarisePortfolio(heldRows, universe, watchEvents, windowStart, windowEnd),
     [heldRows, universe, watchEvents, windowStart, windowEnd],
@@ -127,7 +126,6 @@ export function PortfolioSection({ segments, metrics, factors, history, scrollRe
         history={history}
         scrollRef={scrollRef}
         tag="pf"
-        sectorAvg={sectorAvg}
         className="pfwrap"
         showSegment={mixedSegments}
         emptyState={

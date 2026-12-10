@@ -39,7 +39,7 @@ const EMPTY_RANGES: Ranges = { composite: 0, quality: 0, growth: 0, valuation: 0
 
 /** Columns that exist only in Pro mode. Sorting by one of these must not
  *  survive a switch to Basic, where the column is not shown. */
-const PRO_ONLY_SORT_KEYS: string[] = [...FACTOR_ORDER, "rank_change", "_spark", "_stability"];
+const PRO_ONLY_SORT_KEYS: string[] = [...FACTOR_ORDER, "_spark", "_stability"];
 
 function persisted<T>(key: string, fallback: T): T {
   try {

@@ -14,7 +14,6 @@ import { Toolbar, segmentNoun } from "../components/Toolbar";
 import { TableSkeleton } from "../components/Skeleton";
 import { cleanName, type PeriodView } from "../components/columns";
 import { dayMonth, marketCap, monthShort, percent } from "../lib/format";
-import { sectorPriceAverages } from "../lib/analytics";
 import { rankRows, type RankedRow } from "../lib/scoring";
 import { availablePeriods, methodologyChange, periodChange } from "../lib/periods";
 import { CHG_ANY, useApp } from "../state/AppState";
@@ -58,17 +57,6 @@ export function RankingPage() {
       methodology: methodologyChange(history.tickers, period),
     };
   }, [periods, history, app.period]);
-
-  // Every ranked company, whichever tab is open: a sector's average must not change with the tab.
-  const sectorAvg = useMemo(
-    () => (scores
-      ? sectorPriceAverages(
-          Object.values(scores.segments).flat(),
-          periodView && ((row) => periodView.change(row as RankedRow).price),
-        )
-      : undefined),
-    [scores, periodView],
-  );
 
   const { query, sectors, ranges, chgMin, sortKey, sortDir, scope } = app;
   const visible = useMemo(
@@ -202,7 +190,6 @@ export function RankingPage() {
             history={history.tickers}
             scrollRef={scrollRef}
             tag="main"
-            sectorAvg={sectorAvg}
             period={periodView}
             emptyState={
               searching ? (

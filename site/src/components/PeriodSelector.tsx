@@ -3,7 +3,7 @@ import type { Period, PeriodKey } from "../lib/periods";
 import { useApp } from "../state/AppState";
 
 /** The columns the period governs; they sit side by side in the table. */
-const COVERED = ["price_change_pct", "sector_avg", "rank_change"];
+const COVERED = ["price_change_pct", "rank_change"];
 
 /**
  * Sits in the main table's heading bar, directly above the columns it sets. One list rather
@@ -65,7 +65,7 @@ export function PeriodSelector({ periods }: { periods: Period[] }) {
         aria-expanded={open}
         aria-label={`Period: ${current.label}`}
         onClick={() => setOpen((v) => !v)}
-        title="Sets the period of the price change, sector average and rank change columns below"
+        title="Sets the period of the price change and rank change columns below"
       >
         {current.label}
         <span className="chev" aria-hidden="true" />
