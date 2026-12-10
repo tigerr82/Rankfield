@@ -242,16 +242,6 @@ export const COLUMNS: Column[] = [
       ),
   },
   {
-    key: "_spark",
-    header: "Score trend",
-    title: "The composite score over the trailing 12 months",
-    align: "l",
-    width: 68,
-    pro: true,
-    nosort: true,
-    render: (row, ctx) => <Sparkline points={ctx.history[row.ticker] ?? []} />,
-  },
-  {
     key: "_pricespark",
     header: "Price trend",
     title: "Month-end price over the trailing months - the price beside the score trend, drawn the same way",
@@ -260,6 +250,16 @@ export const COLUMNS: Column[] = [
     pro: true,
     nosort: true,
     render: (row, ctx) => <Sparkline points={ctx.history[row.ticker] ?? []} field="price" />,
+  },
+  {
+    key: "_spark",
+    header: "Score trend",
+    title: "The composite score over the trailing 12 months",
+    align: "l",
+    width: 68,
+    pro: true,
+    nosort: true,
+    render: (row, ctx) => <Sparkline points={ctx.history[row.ticker] ?? []} />,
   },
   {
     key: "_stability",
