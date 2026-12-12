@@ -6,7 +6,7 @@
   "block_scored_drop_pct": 5,
   "recently_abandoned_days": 450
  },
- "scored_now": 1663,
+ "scored_now": 1662,
  "recently_abandoned_tags": [
   {
    "ticker": "AMLX",
@@ -632,7 +632,7 @@
  ],
  "status": "warn",
  "scored_prior": 1647,
- "scored_change_pct": 0.97,
+ "scored_change_pct": 0.91,
  "dropped_out": [
   {
    "ticker": "AESI",
@@ -740,6 +740,11 @@
   },
   {
    "ticker": "NWE",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "OGN",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
