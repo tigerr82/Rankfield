@@ -6,7 +6,7 @@
   "block_scored_drop_pct": 5,
   "recently_abandoned_days": 450
  },
- "scored_now": 1662,
+ "scored_now": 1661,
  "recently_abandoned_tags": [
   {
    "ticker": "AMLX",
@@ -632,7 +632,7 @@
  ],
  "status": "warn",
  "scored_prior": 1647,
- "scored_change_pct": 0.91,
+ "scored_change_pct": 0.85,
  "dropped_out": [
   {
    "ticker": "AESI",
@@ -710,6 +710,11 @@
   },
   {
    "ticker": "HZO",
+   "reason": "no longer eligible (universe, price, filing or liquidity filters)",
+   "candidates": {}
+  },
+  {
+   "ticker": "IRDM",
    "reason": "no longer eligible (universe, price, filing or liquidity filters)",
    "candidates": {}
   },
