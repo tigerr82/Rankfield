@@ -20,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from rankfield.config import CACHE_DIR, CONFIG_DIR, DATA_DIR, ensure_dirs, load_settings, read_json, user_agent, write_json
 from rankfield.facts import FactSet, merge_predecessor_facts
+from rankfield.filing_xbrl import latest_periodic_filed, merge_filing_facts
 from rankfield.metrics import REVENUE, compute_metrics
 from rankfield.providers import get_fundamentals_provider
 from rankfield.shadow import shadow_metrics
@@ -82,6 +83,25 @@ def main() -> int:
                     failures.append({"ticker": ticker, "reason": f"predecessor fetch failed: {exc}"[:200], "transient": True})
                 return
             raw = merge_predecessor_facts(raw, [o for o in older if o and o.get("facts")])
+        # Reports the structured-data API never received, read from the filings themselves.
+        filled: list[str] = []
+        try:
+            missing_filings = edgar.periodic_filings_after(listing["cik"], latest_periodic_filed(raw), as_of)
+            extra: dict = {}
+            for filing in missing_filings:
+                facts = edgar.filing_facts(listing["cik"], filing)
+                if not facts:
+                    continue
+                filled.append(filing["accn"])
+                for tax, concepts in facts.items():
+                    for concept, node in concepts.items():
+                        target = extra.setdefault(tax, {}).setdefault(concept, {"units": {}})["units"]
+                        for unit, rows in node["units"].items():
+                            target.setdefault(unit, []).extend(rows)
+            if extra:
+                raw = merge_filing_facts(raw, extra)
+        except Exception as exc:  # noqa: BLE001 - companyfacts alone is still a valid, older picture
+            print(f"  filing fallback failed for {ticker}: {str(exc)[:120]}")
         fs = FactSet(raw, as_of, max_input_age_days=max_input_age)
         # A short record under an unmapped number may be a successor issuer: flag it for review.
         notice = False
@@ -116,6 +136,7 @@ def main() -> int:
             "files_domestic_forms": fs.files_domestic_forms,
             "forms": sorted(fs.forms),
             "newer_filing": newer,
+            "read_from_filings": filled,
             "predecessors": mapped["predecessors"] if mapped else [],
             "successor_notice": notice,
             "shadow": shadow_metrics(fs, listing.get("market_cap")),

@@ -22,11 +22,13 @@ import gzip
 import json
 from pathlib import Path
 
-from ..util import RateLimiter, http_json
+from ..filing_xbrl import parse_instance
+from ..util import RateLimiter, http_bytes, http_json
 
 TICKER_MAP_URL = "https://www.sec.gov/files/company_tickers.json"
 FACTS_URL = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
 SUBMISSIONS_URL = "https://data.sec.gov/submissions/CIK{cik}.json"
+ARCHIVES_URL = "https://www.sec.gov/Archives/edgar/data"
 
 
 class EdgarFundamentals:
@@ -109,6 +111,36 @@ class EdgarFundamentals:
                 if best is None or period > best["report_date"]:
                     best = {"form": form, "filed": filed, "report_date": period}
         return best
+
+    def periodic_filings_after(self, cik: str, after: str | None, as_of) -> list[dict]:
+        """10-K and 10-Q filings made after `after` and on or before `as_of`, oldest first, from the
+        filing index: the reports a lagging companyfacts record lacks."""
+        payload = http_json(
+            SUBMISSIONS_URL.format(cik=cik), user_agent=self.user_agent, limiter=self.limiter, allow_404=True,
+        )
+        recent = ((payload or {}).get("filings") or {}).get("recent") or {}
+        cutoff = as_of.isoformat()
+        out = []
+        for form, filed, accn, doc in zip(recent.get("form", []), recent.get("filingDate", []),
+                                          recent.get("accessionNumber", []), recent.get("primaryDocument", [])):
+            if form in ("10-K", "10-Q", "10-KT") and filed <= cutoff and (after is None or filed > after):
+                out.append({"form": form, "filed": filed, "accn": accn, "doc": doc})
+        return sorted(out, key=lambda f: f["filed"])
+
+    def filing_facts(self, cik: str, filing: dict) -> dict | None:
+        """The registrant's own facts from one filing's XBRL instance, or None when it has none."""
+        folder = f"{ARCHIVES_URL}/{int(cik)}/{filing['accn'].replace('-', '')}"
+        index = http_json(f"{folder}/index.json", user_agent=self.user_agent, limiter=self.limiter, allow_404=True)
+        names = [item.get("name", "") for item in ((index or {}).get("directory") or {}).get("item", [])]
+        # The instance extracted from an inline filing ends _htm.xml; an older plain filing has a
+        # single .xml beside its schema and linkbases.
+        instance = next((n for n in names if n.endswith("_htm.xml")), None) or next(
+            (n for n in names if n.endswith(".xml") and not n.startswith("Filing")
+             and not any(n.endswith(s) for s in ("_cal.xml", "_def.xml", "_lab.xml", "_pre.xml"))), None)
+        if not instance:
+            return None
+        body = http_bytes(f"{folder}/{instance}", user_agent=self.user_agent, limiter=self.limiter)
+        return parse_instance(body, accn=filing["accn"], form=filing["form"], filed=filing["filed"])
 
     def files_successor_notice(self, cik: str) -> bool:
         """True when the registrant has filed an 8-K12B: it took over another registrant's reporting.

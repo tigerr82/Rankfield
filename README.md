@@ -129,8 +129,35 @@ REIT is scored on funds from operations rather than on depreciated earnings.
 ## Corrections to the record
 
 History is append-only, so any rewrite of a stored month is logged here. There have
-been twenty: fifteen to the first month, before any comparison depended on it, four to the
-second, within days of its publication, and one to the third, within hours of it.
+been twenty-four: sixteen to the first month, before any comparison depended on it, five to the
+second, within days of its publication, two to the third, and one to the fourth.
+
+**2026-12 — the 2026-08 to 2026-11 records regenerated on 2026-12-25/26, on reports filed by each
+scoring date that the SEC's structured data never received.** A diagnosis found 23 companies scored
+on their March figures in November although two more 10-Qs were on EDGAR: all of them file one
+report for a parent and its subsidiaries (NextEra, Southern, Duke and most large utilities; Prologis,
+Regency and other REITs with operating partnerships; OneMain, Huntsman). Their companyfacts records
+stop in April; the filings themselves carry the figures. `fetch_fundamentals` now asks the filing
+index, for every company, for the 10-Qs and 10-Ks filed after the last one companyfacts holds, and
+reads those from the filing's own XBRL (`rankfield/filing_xbrl.py`), keeping only the registrant's
+figures (a subsidiary is reported under a dimension and dropped, as companyfacts drops it). A filing
+counts from its filing date, so each record sees only what was public on its own scoring date. 31
+companies were filled this way as of 2026-08-31 and 44 as of 2026-11-30; Citigroup, unranked for want
+of fresh SEC data, is ranked in all four months.
+
+Same regeneration: a bank's, insurer's or broker's "fundamentals as of" date now follows the net
+income it is scored on. It followed an operating-income line these segments do not score, and
+showed the last 10-K for about ten banks whose scored figures were from September.
+
+Each month was refetched fresh from EDGAR and rescored on its own universe and price snapshot, so
+no price changed. August's snapshot was not in git: its prices are those of the August record, its
+trading volumes and momentum recomputed as of 2026-08-31 (from the next stored snapshot where a
+company has since delisted). The fresh refetch also gave August and September the June 10-Qs of 115
+companies that the earlier regeneration had read from a stale cache, and the successor registrants
+of 2.5 (ExxonMobil, Pinnacle) now count in the earlier months too. Ranked: August 1,646 -> 1,651,
+September 1,661 -> 1,665, October 1,647 -> 1,650, November 1,664 -> 1,665; no company dropped out.
+August to October keep methodology 2.4 and November 2.5; weights and metric definitions are
+unchanged. The previous records are in git.
 
 **2026-11 — the 2026-10 record regenerated once, on 2026-11-02, so that a company the SEC's data
 has fallen behind on is not dropped.** The first monthly run under 2.4 scored 1,612 companies,

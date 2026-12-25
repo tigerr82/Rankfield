@@ -31,7 +31,7 @@ from rankfield.adjusted import adjusted_prices
 from rankfield.drift import build_drift_report
 from rankfield.exits import build_exits
 from rankfield.metrics import FACTORS, METRICS
-from rankfield.scoring import SEGMENTS, classify_segment, rank_stability, score_segment
+from rankfield.scoring import FINANCIAL_SEGMENT_KEYS, SEGMENTS, classify_segment, rank_stability, score_segment
 from rankfield.util import last_day_of_prior_month, month_key
 
 
@@ -247,6 +247,15 @@ def main() -> int:
         listing, price = row["listing"], row["price"]
         was = prior_by_ticker.get(row["ticker"])
         composite = row.get("composite")
+        # The date a row's figures are "as of" is the period of what it is scored on: operating
+        # income for most companies, net income for a bank, insurer or broker, which has no
+        # operating-income line its score uses (a bank showed last year's 10-K while its scored
+        # net income and balance sheet were from September).
+        prov = row["provenance"]
+        income = prov.get("income_asof") if row["segment"] in FINANCIAL_SEGMENT_KEYS else None
+        asof = ({"fundamentals_asof": income["end"], "filed": income["filed"], "accn": income["accn"],
+                 "form": income["form"], "basis": income["basis"]} if income else
+                {k: prov.get(k) for k in ("fundamentals_asof", "filed", "accn", "form", "basis")})
         out = {
             "ticker": row["ticker"],
             "name": listing["name"],
@@ -284,17 +293,19 @@ def main() -> int:
             "missing_reasons": row["missing"],
             "coverage": row["coverage"],
             "stability": row.get("stability"),
-            "fundamentals_asof": row["provenance"]["fundamentals_asof"],
-            "filed": row["provenance"]["filed"],
-            "accn": row["provenance"]["accn"],
-            "form": row["provenance"]["form"],
+            "fundamentals_asof": asof["fundamentals_asof"],
+            "filed": asof["filed"],
+            "accn": asof["accn"],
+            "form": asof["form"],
             # Only the derivation trail: the period, filing date, accession and
             # form are already flattened above, and two copies of one field are
             # two things that can drift apart. Stale inputs are listed once, in
             # the coverage report, rather than in every row of every payload.
             "derivation": {
-                k: v for k, v in row["provenance"].items()
-                if k not in ("fundamentals_asof", "filed", "accn", "form", "stale_inputs", "unmapped_candidates")
+                **{k: v for k, v in row["provenance"].items()
+                   if k not in ("fundamentals_asof", "filed", "accn", "form", "stale_inputs", "unmapped_candidates",
+                                "income_asof")},
+                "basis": asof["basis"],
             },
             "notes": row["notes"],
             # Measured beside the rank and used nowhere in it: see rankfield/shadow.py.

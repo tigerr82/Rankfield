@@ -1359,7 +1359,12 @@ def compute_metrics(fs: FactSet, *, market_cap: float, tax_clamp=(0.0, 0.35)) ->
     # -------------------------------------- banks, insurers, REITs (2.0)
     # Computed for every company; the registry decides which segment is scored
     # on them, so nothing here reaches an operating company's score.
-    net_income = _val(fs.ttm(NET_INCOME))
+    income_fact = fs.ttm(NET_INCOME)
+    if income_fact:
+        # A bank, insurer or broker is scored on net income, not on operating income, so its
+        # figures are as of this period - see compute_scores.
+        provenance["income_asof"] = {k: income_fact.get(k) for k in ("end", "filed", "accn", "form", "basis")}
+    net_income = _val(income_fact)
     net_income, ni_note = normalised_net_income(fs, net_income, tax_rate)
     if ni_note:
         provenance["net_income_source"] = ni_note

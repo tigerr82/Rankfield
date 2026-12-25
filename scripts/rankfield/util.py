@@ -69,6 +69,26 @@ def http_json(
     raise RuntimeError(f"GET failed after {retries} attempts: {url} ({last_err})")
 
 
+def http_bytes(url: str, *, user_agent: str, limiter: RateLimiter | None = None,
+               timeout: int = 60, retries: int = 4) -> bytes:
+    """GET a file's raw bytes with the same backoff as http_json; raises when every attempt fails."""
+    last_err: Exception | None = None
+    for attempt in range(retries):
+        if limiter:
+            limiter.wait()
+        try:
+            resp = requests.get(url, headers={"User-Agent": user_agent}, timeout=timeout)
+            if resp.status_code in (429, 502, 503, 504):
+                time.sleep(min(2 ** attempt, 20))
+                continue
+            resp.raise_for_status()
+            return resp.content
+        except Exception as exc:  # noqa: BLE001 - retried below, raised at the end
+            last_err = exc
+            time.sleep(min(2 ** attempt, 20))
+    raise RuntimeError(f"GET failed after {retries} attempts: {url} ({last_err})")
+
+
 def retry_failed(items, run_pass, is_transient, *, passes: int = 3, pause: float = 20.0, log=print):
     """Re-run the items whose failure may have been a moment's trouble.
 

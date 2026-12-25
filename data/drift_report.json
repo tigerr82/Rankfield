@@ -6,7 +6,7 @@
   "block_scored_drop_pct": 5,
   "recently_abandoned_days": 450
  },
- "scored_now": 1661,
+ "scored_now": 1662,
  "recently_abandoned_tags": [
   {
    "ticker": "AMLX",
@@ -540,6 +540,18 @@
    "candidates": {}
   },
   {
+   "ticker": "SR",
+   "concept": "CostOfGoodsAndServicesSold",
+   "last_reported": "2025-12-31",
+   "candidates": {}
+  },
+  {
+   "ticker": "SR",
+   "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+   "last_reported": "2025-12-31",
+   "candidates": {}
+  },
+  {
    "ticker": "TEX",
    "concept": "PaymentsToAcquireProductiveAssets",
    "last_reported": "2026-03-31",
@@ -631,8 +643,8 @@
   }
  ],
  "status": "warn",
- "scored_prior": 1647,
- "scored_change_pct": 0.85,
+ "scored_prior": 1650,
+ "scored_change_pct": 0.73,
  "dropped_out": [
   {
    "ticker": "AESI",
@@ -903,6 +915,12 @@
    "candidates": {}
   },
   {
+   "ticker": "SR",
+   "metric": "rev_growth",
+   "reason": "no quarterly trend (no current quarterly revenue series) and fewer than 4 fiscal years of revenue",
+   "candidates": {}
+  },
+  {
    "ticker": "TRIP",
    "metric": "op_inc_change",
    "reason": "quarters disagree with the restated annual report",
@@ -986,8 +1004,8 @@
  "metrics_lost_by_metric": {
   "op_inc_change": 8,
   "fcf_ev": 3,
+  "rev_growth": 2,
   "ebitda_ev": 1,
-  "cost_ratio": 1,
-  "rev_growth": 1
+  "cost_ratio": 1
  }
 }
